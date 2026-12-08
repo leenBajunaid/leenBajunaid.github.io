@@ -7,6 +7,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { buildCharacter } from './character.js';
 import { Terminal, Dashboard, cityTexture, labelTexture, monogramTexture, codeTextures } from './textures.js';
 
 const TEAL = new THREE.Color('#4af2c8');
@@ -49,6 +50,7 @@ export function createScene(canvas, opts = {}) {
   scene.fog = new THREE.FogExp2(BG, 0.09);
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.03, 140);
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
   /* ---------- Room ---------- */
   const room = new THREE.Group();
@@ -136,63 +138,14 @@ export function createScene(canvas, opts = {}) {
   }
   room.add(leds);
 
-  /* ---------- The figure (black hoodie) ---------- */
-  const hoodie = new THREE.MeshPhysicalMaterial({ color: 0x0c0d10, roughness: 0.9, sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color('#1f3a42') });
-  const pants = new THREE.MeshStandardMaterial({ color: 0x08090b, roughness: 0.9 });
-  const skin = new THREE.MeshStandardMaterial({ color: 0x7a5442, roughness: 0.6 });
-  const person = new THREE.Group(); room.add(person);
-  const Y = new THREE.Vector3(0, 1, 0);
-  function limb(r, mat) {
-    const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, 1, 6, 16), mat);
-    m.castShadow = true; person.add(m); return m;
-  }
-  function place(m, a, b, r) {
-    const d = new THREE.Vector3().subVectors(b, a); const len = d.length();
-    m.position.copy(a).addScaledVector(d, 0.5);
-    m.quaternion.setFromUnitVectors(Y, d.normalize());
-    m.scale.set(1, len / (1 + 2 * r) + 0.0001, 1);
-  }
-  const V = (x, y, z) => new THREE.Vector3(x, y, z);
-
-  // chair
+  /* ---------- The girl at the desk (see character.js) + her chair ---------- */
   const chairMat = new THREE.MeshStandardMaterial({ color: 0x0e1116, roughness: 0.7 });
-  const seat = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.08, 0.5, 3, 0.03), chairMat); seat.position.set(0, 0.47, -0.45); seat.castShadow = true; person.add(seat);
-  const backrest = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.46, 0.06, 3, 0.03), chairMat); backrest.position.set(0, 0.8, -0.16); backrest.rotation.x = -0.12; backrest.castShadow = true; person.add(backrest);
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 12), metal); post.position.set(0, 0.24, -0.45); person.add(post);
-  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const leg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.025, 0.04), metal); leg.position.set(Math.cos(a) * 0.15, 0.05, -0.45 + Math.sin(a) * 0.15); leg.rotation.y = -a; person.add(leg); }
-
-  // body: lathe-turned hoodie torso, leaning toward the desk
-  const torsoG = new THREE.Group(); torsoG.position.set(0, 0.57, -0.5); torsoG.rotation.x = -0.24; person.add(torsoG);
-  const prof = [[0, 0], [0.15, 0], [0.172, 0.05], [0.165, 0.18], [0.178, 0.32], [0.2, 0.4], [0.192, 0.445], [0.14, 0.49], [0.075, 0.515], [0, 0.52]].map(([r, y]) => new THREE.Vector2(r, y));
-  const torso = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), hoodie);
-  torso.scale.set(1.12, 1, 0.68); torso.castShadow = true; torsoG.add(torso);
-  const torsoBase = torso.scale.clone();
-  person.updateMatrixWorld(true);
-  const shoulderL = torsoG.localToWorld(V(-0.19, 0.42, 0)), shoulderR = torsoG.localToWorld(V(0.19, 0.42, 0));
-  [shoulderL, shoulderR].forEach((p) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 16), hoodie); s.position.copy(p); s.castShadow = true; person.add(s); });
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.092, 32, 24), skin); head.position.set(0, 1.235, -0.69); head.scale.set(0.9, 1.1, 1); person.add(head);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.097, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.6), new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.7 }));
-  hair.position.copy(head.position); hair.rotation.x = 0.5; person.add(hair);
-  const hoodMat = hoodie.clone(); hoodMat.side = THREE.DoubleSide;
-  const hood = new THREE.Mesh(new THREE.SphereGeometry(0.128, 40, 28, Math.PI * 1.5 + 0.85, Math.PI * 2 - 1.7, 0, Math.PI * 0.8), hoodMat);
-  hood.position.set(0, 1.245, -0.67); hood.scale.set(1.02, 1.16, 1.22); hood.rotation.x = -0.32; hood.castShadow = true; person.add(hood);
-  const drape = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.17, 0.17, 32, 1, true), hoodMat);
-  drape.position.set(0, 1.115, -0.625); drape.rotation.x = -0.28; drape.scale.z = 0.85; drape.castShadow = true; person.add(drape);
-
-  // arms (re-placed each frame for typing)
-  const upperL = limb(0.052, hoodie), upperR = limb(0.052, hoodie), foreL = limb(0.047, hoodie), foreR = limb(0.047, hoodie);
-  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.034, 16, 12), skin), handR = handL.clone();
-  handL.scale.set(1, 0.6, 1.4); handR.scale.copy(handL.scale); person.add(handL, handR);
-  const elbowL = V(-0.25, 0.85, -0.84), elbowR = V(0.25, 0.85, -0.84);
-  const restL = V(-0.11, 0.825, -1.2), restR = V(0.11, 0.825, -1.2);
-
-  // legs
-  [-1, 1].forEach((s) => {
-    const kn = V(s * 0.12, 0.55, -0.98), an = V(s * 0.13, 0.09, -1.0);
-    place(limb(0.07, pants), V(s * 0.09, 0.55, -0.48), kn, 0.07);
-    place(limb(0.055, pants), kn, an, 0.055);
-    const foot = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.06, 0.22, 2, 0.02), pants); foot.position.set(s * 0.13, 0.04, -1.06); person.add(foot);
-  });
+  const chair = new THREE.Group(); room.add(chair);
+  const seat = new THREE.Mesh(new RoundedBoxGeometry(0.52, 0.08, 0.5, 3, 0.03), chairMat); seat.position.set(0, 0.465, -0.45); seat.castShadow = seat.receiveShadow = true; chair.add(seat);
+  const backrest = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.4, 0.06, 3, 0.03), chairMat); backrest.position.set(0, 0.75, -0.13); backrest.rotation.x = -0.12; backrest.castShadow = true; chair.add(backrest);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 12), metal); post.position.set(0, 0.24, -0.45); chair.add(post);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const leg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.025, 0.04), metal); leg.position.set(Math.cos(a) * 0.15, 0.05, -0.45 + Math.sin(a) * 0.15); leg.rotation.y = -a; chair.add(leg); }
+  const girl = buildCharacter({ mobile }); room.add(girl.group);
 
   // lights for the room: soft key from behind the camera, rim light from beyond the monitor
   scene.add(new THREE.HemisphereLight(0x1c2a38, 0x020203, 0.35));
@@ -433,16 +386,7 @@ export function createScene(canvas, opts = {}) {
 
     if (room.visible) {
       terminal.update(dt); dash.update(dt);
-      // breathing + typing
-      const br = Math.sin(time * 1.7) * 0.012;
-      torso.scale.set(torsoBase.x * (1 + br), torsoBase.y, torsoBase.z * (1 + br));
-      head.position.y = 1.235 + br * 0.5; hood.position.y = 1.245 + br * 0.5; hair.position.y = head.position.y;
-      const tl = restL.clone(), tr = restR.clone();
-      tl.y += Math.max(0, Math.sin(time * 14)) * 0.012; tl.x += Math.sin(time * 3.1) * 0.012;
-      tr.y += Math.max(0, Math.sin(time * 13 + 1.7)) * 0.012; tr.x += Math.sin(time * 2.7 + 1) * 0.015;
-      place(upperL, shoulderL, elbowL, 0.052); place(upperR, shoulderR, elbowR, 0.052);
-      place(foreL, elbowL, tl, 0.047); place(foreR, elbowR, tr, 0.047);
-      handL.position.copy(tl); handR.position.copy(tr);
+      girl.animate(time);
       ledT += dt;
       if (ledT > 0.12) { ledT = 0; for (let i = 0; i < 6; i++) { const j = Math.floor(Math.random() * ledN); leds.setColorAt(j, ledCols[Math.random() < 0.06 ? 3 : Math.floor(Math.random() * 3)]); } leds.instanceColor.needsUpdate = true; }
       monLight.intensity = 2.2 + Math.sin(time * 9) * 0.1;

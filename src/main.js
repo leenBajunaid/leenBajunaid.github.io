@@ -19,6 +19,7 @@ async function boot() {
     if (!test) throw new Error('no webgl2');
     scene = createScene($('#scene'), { mobile, reducedMotion: reduced });
   } catch (e) {
+    console.error('3D scene unavailable:', e);
     root.classList.add('no-webgl');
   }
   computeAnchors(); onScroll();

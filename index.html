@@ -2,10 +2,10 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Leen Bajunaid — Cybersecurity Specialist &amp; Software Developer</title>
-<meta name="description" content="CV of Leen Bajunaid: cybersecurity specialist and software developer in Jeddah, Saudi Arabia. FortiGate and Palo Alto firewalls, Wazuh SIEM, EDR/NDR, GRC, networking, React, Python and API integration.">
+<meta name="description" content="Leen Bajunaid: cybersecurity specialist and software developer in Jeddah, Saudi Arabia. FortiGate and Palo Alto firewalls, Wazuh SIEM, EDR/NDR, GRC, networking, React, Python and API integration. EC-Council Certified SOC Analyst.">
 <meta name="author" content="Leen Bajunaid">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Leen Bajunaid — Cybersecurity Specialist &amp; Software Developer">
@@ -20,168 +20,432 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_SA">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#030507">
 <link rel="canonical" href="https://leenbajunaid.github.io/">
 <link rel="alternate" hreflang="en" href="https://leenbajunaid.github.io/">
 <link rel="alternate" hreflang="ar" href="https://leenbajunaid.github.io/ar/">
 <link rel="alternate" hreflang="x-default" href="https://leenbajunaid.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230d1117'/%3E%3Cg fill='%237fc8ba'%3E%3Crect x='2' y='3' width='2' height='10'/%3E%3Crect x='2' y='11' width='5' height='2'/%3E%3Crect x='9' y='3' width='2' height='10'/%3E%3Crect x='9' y='3' width='4' height='2'/%3E%3Crect x='9' y='7' width='4' height='2'/%3E%3Crect x='9' y='11' width='4' height='2'/%3E%3Crect x='13' y='5' width='2' height='2'/%3E%3Crect x='13' y='9' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="fonts/PixelifySans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23030507'/%3E%3Cpath d='M16 3l11 6v14l-11 6-11-6V9z' fill='none' stroke='%234af2c8' stroke-width='2'/%3E%3Ctext x='16' y='20.5' font-family='Arial' font-weight='700' font-size='10' fill='%23ffffff' text-anchor='middle'%3ELB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/IBMPlexSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
-<div class="wrap">
-<main class="panel">
 
-  <header>
-    <div class="topline">
-      <p class="prompt" aria-hidden="true"><b>&gt;</b> whoami</p>
-      <a class="lang" href="ar/" hreflang="ar" lang="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>العربية</a>
-    </div>
-    <h1>Leen Bajunaid</h1>
-    <p class="role split"><span>Cybersecurity Specialist</span><span>Software Developer</span></p>
-    <p class="focus chips"><span>React</span><span>Python</span><span>APIs</span><span>FortiGate</span><span>Wazuh SIEM</span></p>
-    <p class="loc split"><span>Jeddah, Saudi Arabia</span><span>Premium Residency Holder</span></p>
-  </header>
+<!-- 3D world + camera overlays -->
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fx" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
 
-  <nav class="actions" aria-label="CV and profile links">
-    <a class="btn primary" href="Leen_Bajunaid_CV.pdf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>View CV (PDF)</a>
-    <a class="btn" href="https://linkedin.com/in/leen-b-25646022a"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>LinkedIn</a>
-    <a class="btn" href="https://github.com/leenBajunaid"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>GitHub</a>
-    <a class="btn" href="mailto:bajunaidleen@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><path d="m22 7-10 6L2 7"/></svg>Email</a>
-    <a class="btn" href="tel:+966557962836"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a>
-  </nav>
-  <p class="contact split"><span><a href="mailto:bajunaidleen@gmail.com">bajunaidleen@gmail.com</a></span><span><a href="tel:+966557962836">+966 55 796 2836</a></span></p>
-
-  <section aria-labelledby="profile">
-    <h2 id="profile">Profile</h2>
-    <p>Cybersecurity specialist and software developer who secures networks and builds web applications. Deploys FortiGate firewalls, segmented networks, Wazuh SIEM, and EDR, and supports GRC and compliance; develops React/TypeScript front ends, Python/Flask back ends, and API integrations. EC-Council Certified SOC Analyst and certified Odoo 19 Project Leader.</p>
-  </section>
-
-  <section aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
-
-    <article class="item">
-      <div class="head">
-        <h3>Cybersecurity Specialist &amp; Software Developer</h3>
-        <span class="date">Dec 2025 – Present</span>
-      </div>
-      <p class="org">Attar Software Engineering · Jeddah, Saudi Arabia</p>
-      <ul class="points">
-        <li>Deployed and configured the office <strong>FortiGate 70F</strong> next-generation firewall: security policies, secure access control and UTM security profiles; restored antivirus inspection on the database-server policy after a licence-expiry incident.</li>
-        <li>Integrated a <strong>FortiGate 40F</strong> (FortiOS 7.4) as the firewall for a residential site in <strong>transparent (bridge) mode</strong>, adding inline FortiGuard UTP threat protection without re-addressing the existing network.</li>
-        <li>Configured the <strong>office network</strong>: VLAN segmentation separating servers from user endpoints, firewall policies between segments, static IP addressing, network cabling, and connectivity troubleshooting.</li>
-        <li>Set up <strong>Wazuh SIEM</strong>: Ubuntu (WSL2) manager on a static-IP host in the server VLAN, port forwarding for agent, enrolment and API traffic, and endpoint agents for centralised log collection and threat detection.</li>
-        <li>Supported cybersecurity <strong>GRC and compliance</strong>: baseline controls (<strong>antivirus/EDR</strong> on all workstations, role-based access in internal apps) and formal deployment documentation with network diagrams, CLI reference and sign-off.</li>
-        <li>Automated messaging through REST APIs from PL/SQL: the <strong>WhatsApp Business Cloud API</strong> for event invitations and reminders with delivery-status tracking, and an <strong>SMS gateway API</strong> for appointment confirmations.</li>
-        <li>Built a <strong>hospital appointment and patient-management system</strong> and <strong>ERP modules</strong>.</li>
-      </ul>
-    </article>
-
-    <article class="item">
-      <div class="head">
-        <h3>AI &amp; Cybersecurity Instructor</h3>
-        <span class="date">Nov 2025</span>
-      </div>
-      <p class="org">Teaching Engagement · Jeddah, Saudi Arabia</p>
-      <ul class="points">
-        <li>Delivered a one-week intensive course on AI and cybersecurity, covering how models are trained and applied to threat detection.</li>
-        <li>Introduced ethical hacking concepts and how AI techniques are applied in penetration testing.</li>
-      </ul>
-    </article>
-
-    <article class="item">
-      <div class="head">
-        <h3>IT Security Intern</h3>
-        <span class="date">Jun 2024 – Sep 2024</span>
-      </div>
-      <p class="org">Bupa Health Care Insurance · Jeddah, Saudi Arabia</p>
-      <ul class="points">
-        <li>Handled email security incidents and triaged <strong>user-reported suspicious emails</strong> for phishing: analysed message headers, validated <strong>SPF, DKIM and DMARC</strong> results, verified sender reputation, and blocked malicious IPs on <strong>Palo Alto</strong> firewalls.</li>
-        <li>Monitored and investigated security events on <strong>EDR</strong> and <strong>NDR</strong> platforms, and resolved EDR/NDR issues.</li>
-        <li>Wrote <strong>incident and problem reports</strong> for every case, reviewed <strong>internal server security</strong>, and investigated proxy issues.</li>
-      </ul>
-    </article>
-  </section>
-
-  <section aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
-
-    <article class="item">
-      <h3>Hythrmia — IoT Security Scanner &amp; Device Management</h3>
-      <p class="tags chips"><span>Python</span><span>Flask</span><span>React</span><span>TypeScript</span><span>MySQL</span><span>Docker</span></p>
-      <p>Full-stack app with a React/TypeScript front end and Flask API that scans IoT devices across WiFi, Bluetooth, Zigbee, and Z-Wave for open ports, weak credentials, and outdated firmware using ARP Scan, Nmap, Hydra, and the CVE API.</p>
-    </article>
-
-    <article class="item">
-      <h3>Web Application Firewall Demonstration Platform</h3>
-      <p class="tags chips"><span>Node.js</span><span>Express.js</span><span>SQLite3</span></p>
-      <p>Interactive app demonstrating input sanitisation and header hardening with Helmet.js, DOMPurify, and JSDOM.</p>
-    </article>
-
-    <article class="item">
-      <h3>Advanced Web Security Application</h3>
-      <p class="tags chips"><span>React Native</span><span>Express.js</span></p>
-      <p>Security auditing app using Nikto, Nmap, and iptables.</p>
-    </article>
-
-    <article class="item">
-      <h3>Encryption &amp; Decryption Web Tool</h3>
-      <p class="tags chips"><span>Python</span><span>PyCryptodome</span></p>
-      <p>Browser-based symmetric encryption tool.</p>
-    </article>
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 id="skills">Technical Skills</h2>
-    <dl class="skills">
-      <div><dt>Cybersecurity</dt><dd>Wazuh SIEM, EDR/NDR, Antivirus, GRC &amp; Compliance, Security Monitoring, Threat Detection, Incident Response, Phishing Analysis, Email Security (SPF, DKIM, DMARC), Nmap, Wireshark, Nikto, Hydra, iptables</dd></div>
-      <div><dt>Networking</dt><dd>FortiGate 70F/40F (FortiOS) and Palo Alto Firewalls, Transparent (Bridge) Mode, Firewall Policies, VLANs &amp; Network Segmentation, Secure Access Control, Network Cabling, Network Setup &amp; Troubleshooting</dd></div>
-      <div><dt>Programming</dt><dd>Python, Java, JavaScript, TypeScript, SQL, PL/SQL</dd></div>
-      <div><dt>Web &amp; APIs</dt><dd>React, React Native, Flask, Node.js, Express.js, REST APIs, Third-Party API Integration</dd></div>
-      <div><dt>Data &amp; Platforms</dt><dd>MySQL, Oracle Database, SQLite, Docker, Oracle APEX, Odoo 19 ERP</dd></div>
-      <div><dt>Operating Systems</dt><dd>Windows, Linux, macOS</dd></div>
-      <div><dt>Languages</dt><dd>Arabic (Native), English (Professional, C2)</dd></div>
-    </dl>
-  </section>
-
-  <section aria-labelledby="education">
-    <h2 id="education">Education</h2>
-    <article class="item">
-      <div class="head">
-        <h3>B.Sc. in Computer Science, Specialisation in Cybersecurity</h3>
-        <span class="date">2021 – 2025</span>
-      </div>
-      <p class="org">Effat University · Jeddah, Saudi Arabia</p>
-      <ul class="points">
-        <li><strong>Activities:</strong> Core Member, IEEE Club (Effat University); Volunteer, Orphan Care Association</li>
-      </ul>
-    </article>
-  </section>
-
-  <section aria-labelledby="certifications">
-    <h2 id="certifications">Certifications</h2>
-    <div class="cert">
-      <h3>Certified SOC Analyst (CSA)</h3>
-      <span class="meta">EC-Council · 11/2026</span>
-    </div>
-    <div class="cert">
-      <h3>Project Leader On-Boarding (PLO), Odoo 19</h3>
-      <span class="meta">Odoo · ID AE00002406333 · 08/2026</span>
-    </div>
-    <p class="sub">Courses</p>
-    <ul class="points">
-      <li>Generative AI: Introduction &amp; Applications <span class="course-src">IBM · 02/2024</span></li>
-      <li>Introduction to Artificial Intelligence <span class="course-src">IBM · 02/2024</span></li>
-      <li>Intro to Cybersecurity Tools &amp; Cyber Attacks <span class="course-src">IBM · 11/2023</span></li>
-      <li>Java Programming: Arrays, Lists &amp; Structured Data <span class="course-src">Duke · 11/2023</span></li>
-      <li>Agile Project Management <span class="course-src">Google · 10/2023</span></li>
-      <li>Modeling Software Systems using UML <span class="course-src">CSE · 09/2023</span></li>
-    </ul>
-  </section>
-
-</main>
-<footer>© 2026 Leen Bajunaid</footer>
+<div id="boot" aria-hidden="true">
+  <div class="boot-box">
+    <p data-boot><span class="ok">[ OK ]</span> mounting secure volume</p>
+    <p data-boot><span class="ok">[ OK ]</span> loading firewall policies</p>
+    <p data-boot><span class="ok">[ OK ]</span> starting wazuh-manager</p>
+    <p data-boot><span class="ok">[ OK ]</span> rendering environment</p>
+    <p data-boot class="boot-last">&gt; welcome, visitor_</p>
+  </div>
 </div>
+
+<!-- Camera HUD -->
+<div class="hud" aria-hidden="true">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="hud-tl"><span class="rec"></span>REC <span id="hud-time">00:00:00:00</span></div>
+  <div class="hud-bl">CAM_01 · <span id="hud-sector">HOME</span></div>
+  <div class="hud-br">POS <span id="hud-z">0.00 / 0.00 / 0.00</span> · <span id="hud-pct">000%</span></div>
+</div>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#hero" aria-label="Leen Bajunaid — home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 6.8v13.4L16 29.5 4 22.7V9.3z" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="16" y="20.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans, Arial">LB</text></svg>
+    <span>leen<b>@</b>bajunaid</span>
+  </a>
+  <nav class="nav-links" id="nav-links" aria-label="Sections">
+    <a data-nav href="#about">About</a>
+    <a data-nav href="#experience">Experience</a>
+    <a data-nav href="#projects">Projects</a>
+    <a data-nav href="#skills">Skills</a>
+    <a data-nav href="#credentials">Credentials</a>
+    <a data-nav href="#contact">Contact</a>
+    <a class="nav-extra" href="Leen_Bajunaid_CV.pdf">Download CV (PDF)</a>
+    <a class="nav-extra" href="ar/" hreflang="ar" lang="ar">العربية</a>
+  </nav>
+  <div class="nav-end">
+    <a class="chip-link" href="ar/" hreflang="ar" lang="ar">العربية</a>
+    <a class="btn btn-sm btn-primary" href="Leen_Bajunaid_CV.pdf">Download CV</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Section progress">
+  <a href="#hero"><span>Home</span></a>
+  <a href="#about"><span>About</span></a>
+  <a href="#experience"><span>Experience</span></a>
+  <a href="#projects"><span>Projects</span></a>
+  <a href="#skills"><span>Skills</span></a>
+  <a href="#credentials"><span>Credentials</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero" class="hero" data-sector="HOME">
+    <div class="container hero-inner">
+      <p class="status"><span class="dot"></span>System online · Jeddah, Saudi Arabia</p>
+      <h1 class="hero-name">Leen<br>Bajunaid</h1>
+      <p class="hero-role"><span class="prompt">&gt;</span> <span id="typed">Cybersecurity Specialist</span><span class="caret"></span></p>
+      <p class="hero-lede">I secure networks and build the software that runs on them — from <strong>FortiGate firewalls</strong> and <strong>Wazuh SIEM</strong> to <strong>React</strong> and <strong>Python</strong> applications.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#about">Enter the system
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn" href="Leen_Bajunaid_CV.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>CV (PDF)</a>
+        <a class="icon-btn" href="https://linkedin.com/in/leen-b-25646022a" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+        <a class="icon-btn" href="https://github.com/leenBajunaid" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>Certified</dt><dd>EC-Council CSA</dd></div>
+        <div><dt>Focus</dt><dd>SOC · Network · GRC · Dev</dd></div>
+        <div><dt>Status</dt><dd>Premium Residency Holder</dd></div>
+      </dl>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll down"><span class="mouse"><span></span></span>Scroll to enter</a>
+  </section>
+
+  <!-- DIVE: camera moves into the monitor -->
+  <section id="dive" class="dive" aria-label="Entering the system">
+    <div class="dive-sticky">
+      <div class="dive-term" aria-hidden="true">
+        <p data-at="0.05"><span class="g">$</span> ssh visitor@leen.sec</p>
+        <p data-at="0.25">establishing encrypted session<span class="dots"></span></p>
+        <p data-at="0.45">verifying identity ........ <span class="g">✓</span></p>
+        <p data-at="0.62" class="big"><span class="g">ACCESS GRANTED</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 ABOUT -->
+  <section id="about" class="section" data-sector="01 · ABOUT">
+    <div class="container">
+      <header class="sec-head" data-reveal>
+        <p class="kicker">01 // About</p>
+        <h2 data-scramble>Security-minded engineer, builder at heart.</h2>
+      </header>
+      <div class="about-grid">
+        <div class="glass about-main" data-reveal>
+          <p class="lead">Cybersecurity specialist and software developer who secures networks and builds web applications.</p>
+          <p>I deploy <strong>FortiGate</strong> firewalls, segmented networks, <strong>Wazuh SIEM</strong> and <strong>EDR</strong>, and support <strong>GRC and compliance</strong>. On the software side I develop <strong>React/TypeScript</strong> front ends, <strong>Python/Flask</strong> back ends and <strong>API integrations</strong>.</p>
+          <p>EC-Council <strong>Certified SOC Analyst</strong> and certified <strong>Odoo 19 Project Leader</strong>, with a B.Sc. in Computer Science specialising in Cybersecurity from Effat University.</p>
+        </div>
+        <dl class="glass facts" data-reveal>
+          <div><dt>Location</dt><dd>Jeddah, Saudi Arabia</dd></div>
+          <div><dt>Residency</dt><dd>Premium Residency Holder</dd></div>
+          <div><dt>Education</dt><dd>B.Sc. Computer Science — Cybersecurity, Effat University</dd></div>
+          <div><dt>Languages</dt><dd>Arabic (Native) · English (Professional, C2)</dd></div>
+          <div><dt>Certifications</dt><dd>EC-Council CSA · Odoo 19 PLO</dd></div>
+        </dl>
+      </div>
+      <div class="focus-grid">
+        <article class="glass focus" data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3>Network Security</h3>
+          <p>FortiGate &amp; Palo Alto firewalls, UTM profiles, VLAN segmentation, transparent-mode deployments.</p>
+        </article>
+        <article class="glass focus" data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <h3>Security Operations</h3>
+          <p>Wazuh SIEM, EDR/NDR monitoring, phishing triage, incident response and reporting.</p>
+        </article>
+        <article class="glass focus" data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3h4v15H4V6h4z"/><path d="M8 12h8M8 16h5"/></svg>
+          <h3>GRC &amp; Compliance</h3>
+          <p>Baseline controls, role-based access, deployment documentation with diagrams and sign-off.</p>
+        </article>
+        <article class="glass focus" data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+          <h3>Software Development</h3>
+          <p>React/TypeScript, Python/Flask, REST and third-party APIs, PL/SQL and Oracle APEX.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 EXPERIENCE -->
+  <section id="experience" class="section" data-sector="02 · EXPERIENCE">
+    <div class="container">
+      <header class="sec-head" data-reveal>
+        <p class="kicker">02 // Experience</p>
+        <h2 data-scramble>Where I've worked.</h2>
+      </header>
+
+      <ol class="timeline">
+        <li class="glass job" data-reveal>
+          <div class="job-head">
+            <div>
+              <h3>Cybersecurity Specialist &amp; Software Developer</h3>
+              <p class="org">Attar Software Engineering · Jeddah, Saudi Arabia</p>
+            </div>
+            <span class="date current">Dec 2025 — Present</span>
+          </div>
+          <div class="job-cols">
+            <div>
+              <p class="sub">Security &amp; networking</p>
+              <ul class="points">
+                <li>Deployed and configured the office <strong>FortiGate 70F</strong> next-generation firewall: security policies, secure access control and UTM security profiles; restored antivirus inspection on the database-server policy after a licence-expiry incident.</li>
+                <li>Integrated a <strong>FortiGate 40F</strong> (FortiOS 7.4) as the firewall for a residential site in <strong>transparent (bridge) mode</strong>, adding inline FortiGuard UTP threat protection without re-addressing the existing network.</li>
+                <li>Configured the <strong>office network</strong>: VLAN segmentation separating servers from user endpoints, firewall policies between segments, static IP addressing, network cabling and connectivity troubleshooting.</li>
+                <li>Set up <strong>Wazuh SIEM</strong>: Ubuntu (WSL2) manager on a static-IP host in the server VLAN, port forwarding for agent, enrolment and API traffic, and endpoint agents for centralised log collection and threat detection.</li>
+                <li>Supported cybersecurity <strong>GRC and compliance</strong>: baseline controls (<strong>antivirus/EDR</strong> on all workstations, role-based access in internal apps) and formal deployment documentation with network diagrams, CLI reference and sign-off.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="sub">Software</p>
+              <ul class="points">
+                <li>Automated messaging through REST APIs from PL/SQL: the <strong>WhatsApp Business Cloud API</strong> for event invitations and reminders with delivery-status tracking, and an <strong>SMS gateway API</strong> for appointment confirmations.</li>
+                <li>Built a <strong>hospital appointment and patient-management system</strong> and <strong>ERP modules</strong>.</li>
+              </ul>
+              <p class="tags"><span>FortiGate</span><span>FortiOS 7.4</span><span>VLANs</span><span>Wazuh</span><span>EDR</span><span>GRC</span><span>PL/SQL</span><span>REST APIs</span></p>
+            </div>
+          </div>
+        </li>
+
+        <li class="glass job" data-reveal>
+          <div class="job-head">
+            <div>
+              <h3>AI &amp; Cybersecurity Instructor</h3>
+              <p class="org">Teaching Engagement · Jeddah, Saudi Arabia</p>
+            </div>
+            <span class="date">Nov 2025</span>
+          </div>
+          <ul class="points">
+            <li>Delivered a one-week intensive course on AI and cybersecurity, covering how models are trained and applied to threat detection.</li>
+            <li>Introduced ethical hacking concepts and how AI techniques are applied in penetration testing.</li>
+          </ul>
+          <p class="tags"><span>Teaching</span><span>AI for Security</span><span>Ethical Hacking</span></p>
+        </li>
+
+        <li class="glass job" data-reveal>
+          <div class="job-head">
+            <div>
+              <h3>IT Security Intern</h3>
+              <p class="org">Bupa Health Care Insurance · Jeddah, Saudi Arabia</p>
+            </div>
+            <span class="date">Jun 2024 — Sep 2024</span>
+          </div>
+          <ul class="points">
+            <li>Handled email security incidents and triaged <strong>user-reported suspicious emails</strong> for phishing: analysed message headers, validated <strong>SPF, DKIM and DMARC</strong> results, verified sender reputation, and blocked malicious IPs on <strong>Palo Alto</strong> firewalls.</li>
+            <li>Monitored and investigated security events on <strong>EDR</strong> and <strong>NDR</strong> platforms, and resolved EDR/NDR issues.</li>
+            <li>Wrote <strong>incident and problem reports</strong> for every case, reviewed <strong>internal server security</strong>, and investigated proxy issues.</li>
+          </ul>
+          <p class="tags"><span>Phishing Analysis</span><span>SPF · DKIM · DMARC</span><span>Palo Alto</span><span>EDR / NDR</span><span>Incident Reports</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 PROJECTS -->
+  <section id="projects" class="section" data-sector="03 · PROJECTS">
+    <div class="container">
+      <header class="sec-head" data-reveal>
+        <p class="kicker">03 // Projects</p>
+        <h2 data-scramble>Things I've built.</h2>
+      </header>
+
+      <div class="proj-grid">
+        <article class="glass proj proj-feature" data-reveal>
+          <div class="proj-top"><span class="proj-num">P/01</span><span class="badge">Flagship</span></div>
+          <h3>Hythrmia — IoT Security Scanner &amp; Device Management</h3>
+          <p>Full-stack app with a React/TypeScript front end and a Flask API that scans IoT devices across <strong>WiFi, Bluetooth, Zigbee and Z-Wave</strong> for open ports, weak credentials and outdated firmware, using ARP Scan, Nmap, Hydra and the CVE API.</p>
+          <div class="mini-term" aria-hidden="true">
+            <p><span class="g">$</span> hythrmia scan --all-protocols</p>
+            <p>[+] wifi · bluetooth · zigbee · z-wave</p>
+            <p class="a">[!] weak credentials · outdated firmware</p>
+            <p class="g">[✓] CVE report ready</p>
+          </div>
+          <p class="tags"><span>Python</span><span>Flask</span><span>React</span><span>TypeScript</span><span>MySQL</span><span>Docker</span></p>
+        </article>
+        <article class="glass proj" data-reveal>
+          <div class="proj-top"><span class="proj-num">P/02</span></div>
+          <h3>Web Application Firewall Demonstration Platform</h3>
+          <p>Interactive app demonstrating input sanitisation and header hardening with Helmet.js, DOMPurify and JSDOM.</p>
+          <p class="tags"><span>Node.js</span><span>Express.js</span><span>SQLite3</span></p>
+        </article>
+        <article class="glass proj" data-reveal>
+          <div class="proj-top"><span class="proj-num">P/03</span></div>
+          <h3>Advanced Web Security Application</h3>
+          <p>Security auditing app that runs assessments with Nikto, Nmap and iptables.</p>
+          <p class="tags"><span>React Native</span><span>Express.js</span><span>Nikto</span><span>Nmap</span></p>
+        </article>
+        <article class="glass proj" data-reveal>
+          <div class="proj-top"><span class="proj-num">P/04</span></div>
+          <h3>Encryption &amp; Decryption Web Tool</h3>
+          <p>Browser-based symmetric encryption tool.</p>
+          <p class="tags"><span>Python</span><span>PyCryptodome</span></p>
+        </article>
+      </div>
+
+      <h3 class="group-title" data-reveal>Field deployments &amp; professional work</h3>
+      <div class="ops-grid">
+        <article class="glass op" data-reveal><span class="op-tag">NGFW</span><h4>Office firewall</h4><p>FortiGate 70F with security policies, secure access control and UTM profiles.</p></article>
+        <article class="glass op" data-reveal><span class="op-tag">BRIDGE</span><h4>Transparent-mode site</h4><p>FortiGate 40F inline protection with no network re-addressing.</p></article>
+        <article class="glass op" data-reveal><span class="op-tag">SIEM</span><h4>Wazuh rollout</h4><p>Manager in the server VLAN and endpoint agents for centralised detection.</p></article>
+        <article class="glass op" data-reveal><span class="op-tag">API</span><h4>Messaging automation</h4><p>WhatsApp Business Cloud API and SMS gateway from PL/SQL, with delivery tracking.</p></article>
+        <article class="glass op" data-reveal><span class="op-tag">APP</span><h4>Hospital system</h4><p>Appointment and patient-management system, plus ERP modules.</p></article>
+      </div>
+      <p class="more" data-reveal><a class="btn" href="https://github.com/leenBajunaid">More on GitHub
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- 04 SKILLS -->
+  <section id="skills" class="section" data-sector="04 · SKILLS">
+    <div class="container">
+      <header class="sec-head" data-reveal>
+        <p class="kicker">04 // Skills</p>
+        <h2 data-scramble>The toolkit.</h2>
+      </header>
+      <div class="skill-grid">
+        <article class="glass skill" data-reveal>
+          <h3><span class="n">01</span>Cybersecurity</h3>
+          <p class="tags"><span>Wazuh SIEM</span><span>EDR / NDR</span><span>Antivirus</span><span>GRC &amp; Compliance</span><span>Security Monitoring</span><span>Threat Detection</span><span>Incident Response</span><span>Phishing Analysis</span><span>SPF · DKIM · DMARC</span><span>Nmap</span><span>Wireshark</span><span>Nikto</span><span>Hydra</span><span>iptables</span></p>
+        </article>
+        <article class="glass skill" data-reveal>
+          <h3><span class="n">02</span>Networking</h3>
+          <p class="tags"><span>FortiGate 70F / 40F</span><span>FortiOS</span><span>Palo Alto</span><span>Transparent (Bridge) Mode</span><span>Firewall Policies</span><span>VLANs &amp; Segmentation</span><span>Secure Access Control</span><span>Network Cabling</span><span>Setup &amp; Troubleshooting</span></p>
+        </article>
+        <article class="glass skill" data-reveal>
+          <h3><span class="n">03</span>Programming</h3>
+          <p class="tags"><span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>PL/SQL</span></p>
+        </article>
+        <article class="glass skill" data-reveal>
+          <h3><span class="n">04</span>Web &amp; APIs</h3>
+          <p class="tags"><span>React</span><span>React Native</span><span>Flask</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>Third-Party API Integration</span></p>
+        </article>
+        <article class="glass skill" data-reveal>
+          <h3><span class="n">05</span>Data &amp; Platforms</h3>
+          <p class="tags"><span>MySQL</span><span>Oracle Database</span><span>SQLite</span><span>Docker</span><span>Oracle APEX</span><span>Odoo 19 ERP</span></p>
+        </article>
+        <article class="glass skill" data-reveal>
+          <h3><span class="n">06</span>Systems &amp; Languages</h3>
+          <p class="tags"><span>Windows</span><span>Linux</span><span>macOS</span><span>Arabic — Native</span><span>English — C2</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 CREDENTIALS -->
+  <section id="credentials" class="section" data-sector="05 · CREDENTIALS">
+    <div class="container">
+      <header class="sec-head" data-reveal>
+        <p class="kicker">05 // Credentials</p>
+        <h2 data-scramble>Certified &amp; educated.</h2>
+      </header>
+
+      <h3 class="group-title" data-reveal>Professional certifications</h3>
+      <div class="cert-grid">
+        <article class="glass cert" data-reveal>
+          <div class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4l16 8v12c0 10-7 17-16 20-9-3-16-10-16-20V12z"/><path d="M17 24l5 5 9-10"/></svg></div>
+          <div>
+            <p class="issuer">EC-Council</p>
+            <h4>Certified SOC Analyst (CSA)</h4>
+            <p class="cert-meta"><span>Issued Nov 2026</span></p>
+          </div>
+        </article>
+        <article class="glass cert" data-reveal>
+          <div class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="12"/><path d="M16 30l-4 14 12-6 12 6-4-14"/><path d="M19 20l4 4 7-8"/></svg></div>
+          <div>
+            <p class="issuer">Odoo</p>
+            <h4>Project Leader On-Boarding (PLO), Odoo 19</h4>
+            <p class="cert-meta"><span>Issued Aug 2026</span><span>ID AE00002406333</span></p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="group-title" data-reveal>Courses</h3>
+      <div class="course-grid">
+        <div class="glass course-group" data-reveal>
+          <p class="cg-title">Artificial Intelligence</p>
+          <ul>
+            <li><span>Generative AI: Introduction &amp; Applications</span><em>IBM · Feb 2024</em></li>
+            <li><span>Introduction to Artificial Intelligence</span><em>IBM · Feb 2024</em></li>
+          </ul>
+        </div>
+        <div class="glass course-group" data-reveal>
+          <p class="cg-title">Cybersecurity</p>
+          <ul>
+            <li><span>Intro to Cybersecurity Tools &amp; Cyber Attacks</span><em>IBM · Nov 2023</em></li>
+          </ul>
+        </div>
+        <div class="glass course-group" data-reveal>
+          <p class="cg-title">Software Engineering</p>
+          <ul>
+            <li><span>Java Programming: Arrays, Lists &amp; Structured Data</span><em>Duke · Nov 2023</em></li>
+            <li><span>Modeling Software Systems using UML</span><em>CSE · Sep 2023</em></li>
+          </ul>
+        </div>
+        <div class="glass course-group" data-reveal>
+          <p class="cg-title">Project Management</p>
+          <ul>
+            <li><span>Agile Project Management</span><em>Google · Oct 2023</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="group-title" data-reveal>Education</h3>
+      <article class="glass edu" data-reveal>
+        <div class="edu-main">
+          <p class="issuer">Effat University · Jeddah, Saudi Arabia</p>
+          <h4>B.Sc. in Computer Science, Specialisation in Cybersecurity</h4>
+          <p class="edu-acts"><span>Core Member, IEEE Club (Effat University)</span><span>Volunteer, Orphan Care Association</span></p>
+        </div>
+        <span class="date">2021 — 2025</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 06 CONTACT -->
+  <section id="contact" class="section contact" data-sector="06 · CONTACT">
+    <div class="container">
+      <header class="sec-head center" data-reveal>
+        <p class="kicker">06 // Contact</p>
+        <h2 data-scramble>Let's work together.</h2>
+        <p class="sec-intro">Open to conversations about cybersecurity, networks and software. The fastest way to reach me is email.</p>
+      </header>
+      <div class="glass term" data-reveal>
+        <div class="term-bar"><span></span><span></span><span></span><p>leen@sec-ops: ~/contact</p></div>
+        <div class="term-body">
+          <p><span class="g">$</span> cat contact.json</p>
+          <dl class="contact-list">
+            <div><dt>"email"</dt><dd><a href="mailto:bajunaidleen@gmail.com">bajunaidleen@gmail.com</a><button class="copy" data-copy="bajunaidleen@gmail.com" aria-label="Copy email address">copy</button></dd></div>
+            <div><dt>"phone"</dt><dd><a href="tel:+966557962836">+966 55 796 2836</a></dd></div>
+            <div><dt>"linkedin"</dt><dd><a href="https://linkedin.com/in/leen-b-25646022a">linkedin.com/in/leen-b-25646022a</a></dd></div>
+            <div><dt>"github"</dt><dd><a href="https://github.com/leenBajunaid">github.com/leenBajunaid</a></dd></div>
+            <div><dt>"location"</dt><dd>Jeddah, Saudi Arabia</dd></div>
+          </dl>
+          <p><span class="g">$</span> <span class="caret"></span></p>
+        </div>
+      </div>
+      <div class="contact-cta" data-reveal>
+        <a class="btn btn-primary btn-lg" href="mailto:bajunaidleen@gmail.com">Send an email</a>
+        <a class="btn btn-lg" href="Leen_Bajunaid_CV.pdf">Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Leen Bajunaid</p>
+    <p class="muted">Jeddah, Saudi Arabia · <a href="ar/" hreflang="ar" lang="ar">العربية</a></p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

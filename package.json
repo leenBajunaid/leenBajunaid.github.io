@@ -1,0 +1,14 @@
+{
+  "name": "leenbajunaid-site",
+  "private": true,
+  "description": "Leen Bajunaid portfolio. The 3D scene source is in src/; run `npm run build` to rebuild assets/js/app.js.",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2020 --outfile=assets/js/app.js",
+    "watch": "esbuild src/main.js --bundle --format=esm --target=es2020 --outfile=assets/js/app.js --watch",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0"
+  }
+}

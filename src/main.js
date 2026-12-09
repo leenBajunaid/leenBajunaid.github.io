@@ -7,6 +7,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 root.classList.add('js');
 
+const rtl = root.dir === 'rtl';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 
@@ -17,7 +18,7 @@ async function boot() {
   try {
     const test = document.createElement('canvas').getContext('webgl2');
     if (!test) throw new Error('no webgl2');
-    scene = createScene($('#scene'), { mobile, reducedMotion: reduced });
+    scene = createScene($('#scene'), { mobile, reducedMotion: reduced, rtl });
   } catch (e) {
     console.error('3D scene unavailable:', e);
     root.classList.add('no-webgl');
@@ -109,7 +110,7 @@ $$('[data-sector]').forEach((s) => sectionIO.observe(s));
 /* ---------- Reveal + heading scramble ---------- */
 const GLYPHS = '!<>-_\\/[]{}—=+*^?#01ABCDEF';
 function scramble(el) {
-  if (reduced || el.dataset.done) return;
+  if (reduced || rtl || el.dataset.done) return;
   el.dataset.done = '1';
   const final = el.textContent; const len = final.length; let f = 0;
   el.setAttribute('aria-label', final);
@@ -136,8 +137,8 @@ const revealIO = new IntersectionObserver((entries) => {
 $$('[data-reveal]').forEach((el) => revealIO.observe(el));
 
 /* ---------- Hero: rotating typed role ---------- */
-const roles = ['Cybersecurity Specialist', 'Software Developer', 'Certified SOC Analyst', 'Network Security · SIEM · GRC'];
 const typed = $('#typed');
+const roles = typed?.dataset.roles ? typed.dataset.roles.split('|') : ['Cybersecurity Specialist', 'Software Developer', 'Certified SOC Analyst', 'Network Security · SIEM · GRC'];
 if (typed) {
   if (reduced) typed.textContent = roles[0];
   else {
@@ -168,7 +169,7 @@ $$('.nav-links a').forEach((a) => a.addEventListener('click', () => { root.class
 /* ---------- Copy email ---------- */
 const toast = $('#toast');
 $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = 'Email copied to clipboard'; }
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = toast.dataset.copied || 'Email copied to clipboard'; }
   catch { toast.textContent = b.dataset.copy; }
   toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200);
 }));

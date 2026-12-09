@@ -12,9 +12,11 @@ gate per section. It is a static site and runs on GitHub Pages with no server.
 - `src/main.js` — page behaviour (scroll → camera, HUD, menu, effects)
 - `src/scene.js` — the 3D world (room, figure, corridor, camera path)
 - `src/textures.js` — live terminal, SOC dashboard and other drawn textures
-- `ar/index.html` + `style.css` — the Arabic page (previous design)
+- `src/character.js` — the girl at the desk (hoodie, hair), sculpted with marching cubes
+- `og-cover.jpg` — the link-preview image for LinkedIn, WhatsApp and others
+- `ar/index.html` — the Arabic page (right-to-left), same design and 3D scene
 - `Leen_Bajunaid_CV.pdf` — one-page CV
-- `fonts/` — self-hosted fonts (SIL Open Font License 1.1): IBM Plex Sans, Sans Arabic, Mono; Pixelify Sans
+- `fonts/` — self-hosted fonts (SIL Open Font License 1.1): IBM Plex Sans, Sans Arabic and Mono
 
 ## Editing
 

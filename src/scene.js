@@ -36,6 +36,7 @@ export const KEY_COUNT = KEYS.length;
 export function createScene(canvas, opts = {}) {
   const mobile = !!opts.mobile;
   const still = !!opts.reducedMotion;
+  const heroSide = opts.rtl ? -1 : 1; // which side of the screen the hero subject sits on
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.25 : 1.75));
@@ -367,7 +368,7 @@ export function createScene(canvas, opts = {}) {
     const heroK = 1 - THREE.MathUtils.smoothstep(u, 0, 1.6);
     const shiftX = aspect > 1.1 ? heroK * 0.17 : 0;
     const shiftY = aspect < 0.8 ? heroK * 0.17 : 0;
-    if (shiftX > 0.001 || shiftY > 0.001) camera.setViewOffset(width, height, -width * shiftX, height * shiftY, width, height); else camera.clearViewOffset();
+    if (shiftX > 0.001 || shiftY > 0.001) camera.setViewOffset(width, height, -width * shiftX * heroSide, height * shiftY, width, height); else camera.clearViewOffset();
 
     // room ↔ cyberspace switch at the screen
     const cross = 3.72;

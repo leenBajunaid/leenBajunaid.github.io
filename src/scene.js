@@ -171,21 +171,21 @@ export function createScene(canvas, opts = {}) {
       uniform float uTime; uniform float uFade; uniform vec3 uColor; uniform vec3 uCam; varying vec3 vW;
       float grid(vec2 p, float s, float w){ vec2 q = p/s; vec2 g = abs(fract(q-.5)-.5)/fwidth(q); return 1.-min(min(g.x,g.y)/w,1.); }
       void main(){
-        float g = grid(vW.xz, 1., 1.)*.28 + grid(vW.xz, 5., 1.5)*.75;
+        float g = grid(vW.xz, 1., 1.)*.07 + grid(vW.xz, 5., 1.5)*.3;
         float d = length(vW.xz - uCam.xz);
-        float fade = exp(-d*.075);
+        float fade = exp(-d*.12);
         float band = exp(-pow(mod(vW.z + uTime*7., 28.) - 14., 2.)*.08);
-        vec3 col = uColor*(g*(1.+band*2.5) + band*.06);
+        vec3 col = uColor*g*(1.+band*.8);
         gl_FragColor = vec4(col*fade*uFade, 1.);
       }`,
   });
   const grid = new THREE.Mesh(new THREE.PlaneGeometry(70, 110), gridMat);
   grid.rotation.x = -Math.PI / 2; grid.position.set(0, 0, -45); cyber.add(grid);
   const ceil = grid.clone(); ceil.material = gridMat.clone(); ceil.material.uniforms = { ...uni, uColor: { value: BLUE.clone().multiplyScalar(0.35) } };
-  ceil.rotation.x = Math.PI / 2; ceil.position.y = 6.5; cyber.add(ceil);
+  ceil.rotation.x = Math.PI / 2; ceil.position.y = 6.5;
 
   // particles
-  const PN = mobile ? 1400 : 3200;
+  const PN = mobile ? 450 : 1000;
   const pPos = new Float32Array(PN * 3), pSeed = new Float32Array(PN);
   for (let i = 0; i < PN; i++) { pPos[i * 3] = (Math.random() - 0.5) * 26; pPos[i * 3 + 1] = Math.random() * 7; pPos[i * 3 + 2] = -2 - Math.random() * 82; pSeed[i] = Math.random(); }
   const pGeo = new THREE.BufferGeometry();
@@ -208,7 +208,7 @@ export function createScene(canvas, opts = {}) {
       uniform float uFade; varying float vA; varying float vS;
       void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,.0,d);
         vec3 col = mix(vec3(.29,.95,.78), vec3(.36,.55,1.), step(.7,vS));
-        gl_FragColor = vec4(col*a*vA*uFade*1.6, 1.); }`,
+        gl_FragColor = vec4(col*a*vA*uFade*.75, 1.); }`,
   });
   cyber.add(new THREE.Points(pGeo, pMat));
 
@@ -232,27 +232,23 @@ export function createScene(canvas, opts = {}) {
         vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv; vA *= exp(-(-mv.z)*.05); }`,
     fragmentShader: `uniform float uFade; varying float vA; void main(){ gl_FragColor = vec4(vec3(.29,.95,.78)*vA*uFade*1.3, 1.); }`,
   });
-  cyber.add(new THREE.LineSegments(rGeo, rMat));
 
   // firewall gates with section labels
   const SECTIONS = [['01', 'ABOUT', -3.6], ['02', 'EXPERIENCE', -9], ['03', 'PROJECTS', -21], ['04', 'SKILLS', -33], ['05', 'CREDENTIALS', -45], ['06', 'CONTACT', -57]];
   const gates = SECTIONS.map(([idx, name, z], i) => {
     const g = new THREE.Group(); g.position.set(0, 1.9, z);
-    const ringMat = new THREE.MeshBasicMaterial({ color: glow(TEAL, 2.4), toneMapped: false, transparent: true });
+    const ringMat = new THREE.MeshBasicMaterial({ color: glow(TEAL, 1.3), toneMapped: false, transparent: true, depthWrite: false });
     const ring = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.018, 6, 4), ringMat); ring.rotation.z = Math.PI / 4; g.add(ring);
-    const inner = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.006, 4, 4), new THREE.MeshBasicMaterial({ color: glow(BLUE, 1.6), toneMapped: false, transparent: true, opacity: 0.6 })); inner.rotation.z = Math.PI / 4; g.add(inner);
     // corner brackets
-    const bMat = new THREE.MeshBasicMaterial({ color: glow(TEAL, 3), toneMapped: false });
+    const bMat = new THREE.MeshBasicMaterial({ color: glow(TEAL, 1.7), toneMapped: false, transparent: true, depthWrite: false });
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
       const h = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.035, 0.035), bMat); h.position.set(sx * (1.8 - 0.21), sy * 1.8, 0); g.add(h);
       const v = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.42, 0.035), bMat); v.position.set(sx * 1.8, sy * (1.8 - 0.21), 0); g.add(v);
     });
     const label = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.41), new THREE.MeshBasicMaterial({ map: labelTexture(idx, name), transparent: true, toneMapped: false, depthWrite: false, color: glow('#ffffff', 1.1) }));
-    label.position.set(0, 2.25, 0); g.add(label);
+    label.position.set(0, 2.25, 0);
     // scanning plane
-    const veil = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 3.5), new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0.025, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-    g.add(veil);
-    g.userData = { ring, inner, label, veil, phase: i * 1.3 };
+    g.userData = { ring, bMat, label, phase: i * 1.3 };
     cyber.add(g); return g;
   });
 
@@ -262,7 +258,7 @@ export function createScene(canvas, opts = {}) {
     const g = new THREE.Group(); g.position.copy(pos);
     const nodes = [];
     for (let i = 0; i < n; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(radius * (0.45 + Math.random() * 0.55)); nodes.push(v); }
-    const inst = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.07, 0), new THREE.MeshBasicMaterial({ color: glow(col, 2.2), toneMapped: false }), n);
+    const inst = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.07, 0), new THREE.MeshBasicMaterial({ color: glow(col, 1.1), toneMapped: false }), n);
     nodes.forEach((v, i) => { m4.makeTranslation(v.x, v.y, v.z); inst.setMatrixAt(i, m4); });
     g.add(inst);
     const edges = []; const lp = [];
@@ -271,25 +267,23 @@ export function createScene(canvas, opts = {}) {
       near.forEach(([, j]) => { if (i < j || Math.random() < 0.3) { edges.push([i, j]); lp.push(a.x, a.y, a.z, nodes[j].x, nodes[j].y, nodes[j].z); } });
     });
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
-    g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })));
+    g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })));
     const pk = 14; const pkPos = new Float32Array(pk * 3);
     const pkGeo = new THREE.BufferGeometry(); pkGeo.setAttribute('position', new THREE.BufferAttribute(pkPos, 3));
-    const packets = new THREE.Points(pkGeo, new THREE.PointsMaterial({ color: glow('#ffffff', 2.5), size: 0.09, toneMapped: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    const packets = new THREE.Points(pkGeo, new THREE.PointsMaterial({ color: glow('#ffffff', 1.2), size: 0.07, toneMapped: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     g.add(packets);
     const state = Array.from({ length: pk }, () => ({ e: Math.floor(Math.random() * edges.length), t: Math.random(), s: 0.4 + Math.random() * 0.8 }));
     cyber.add(g);
     clusters.push({ g, nodes, edges, state, pkPos, pkGeo, spin: (Math.random() - 0.5) * 0.25 });
   }
   makeCluster(V(-5.2, 2.6, -14), 22, 2.0, TEAL);
-  makeCluster(V(5.6, 2.2, -27), 26, 2.3, BLUE);
-  makeCluster(V(-5.8, 2.8, -40), 20, 1.9, TEAL);
-  makeCluster(V(5.4, 2.4, -52), 18, 1.8, BLUE);
+  makeCluster(V(5.8, 2.4, -38), 20, 2.0, BLUE);
 
   // floating code panels
   const codeTex = codeTextures();
   const panels = [];
-  [[-3.4, 2.3, -7, 0.5], [3.5, 1.7, -16, -0.5], [-3.6, 1.6, -24, 0.45], [3.4, 2.6, -36, -0.45], [-3.5, 2.2, -48, 0.5], [3.6, 1.5, -6, -0.55], [-3.2, 1.3, -31, 0.4]].forEach(([x, y, z, ry], i) => {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({ map: codeTex[i % codeTex.length], transparent: true, opacity: 0.85, toneMapped: false, depthWrite: false, side: THREE.DoubleSide, color: glow('#ffffff', 1.05) }));
+  [[-3.6, 2.2, -16, 0.5], [3.6, 1.8, -27, -0.5], [-3.6, 2.0, -48, 0.5]].forEach(([x, y, z, ry], i) => {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({ map: codeTex[i % codeTex.length], transparent: true, opacity: 0.45, toneMapped: false, depthWrite: false, side: THREE.DoubleSide, color: glow('#ffffff', 0.9) }));
     p.position.set(x, y, z); p.rotation.y = ry; p.userData = { y, ph: i }; cyber.add(p); panels.push(p);
   });
 
@@ -307,11 +301,11 @@ export function createScene(canvas, opts = {}) {
   // the core at the end of the corridor
   const core = new THREE.Group(); core.position.set(0, 2.05, -74); cyber.add(core);
   const icoGeo = new THREE.IcosahedronGeometry(3.2, 1);
-  const coreWire = new THREE.LineSegments(new THREE.EdgesGeometry(icoGeo), new THREE.LineBasicMaterial({ color: glow(TEAL, 1.8), toneMapped: false, transparent: true, opacity: 0.8 }));
+  const coreWire = new THREE.LineSegments(new THREE.EdgesGeometry(icoGeo), new THREE.LineBasicMaterial({ color: glow(TEAL, 1.1), toneMapped: false, transparent: true, opacity: 0.5 }));
   core.add(coreWire);
   const coreIn = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 0), new THREE.MeshStandardMaterial({ color: 0x050a0a, emissive: TEAL, emissiveIntensity: 0.18, flatShading: true, roughness: 0.25, metalness: 0.8 }));
   core.add(coreIn);
-  const rings = [0, 1, 2].map((i) => { const r = new THREE.Mesh(new THREE.TorusGeometry(4.2 + i * 0.6, 0.012, 6, 160), new THREE.MeshBasicMaterial({ color: glow(i === 1 ? BLUE : TEAL, 2), toneMapped: false })); r.rotation.set(Math.random() * 3, Math.random() * 3, 0); core.add(r); return r; });
+  const rings = [0].map((i) => { const r = new THREE.Mesh(new THREE.TorusGeometry(4.2 + i * 0.6, 0.012, 6, 160), new THREE.MeshBasicMaterial({ color: glow(TEAL, 1.1), toneMapped: false, transparent: true, opacity: 0.6 })); r.rotation.set(Math.random() * 3, Math.random() * 3, 0); core.add(r); return r; });
   const coreLight = new THREE.PointLight(TEAL, 30, 18, 2); core.add(coreLight);
   cyber.add(new THREE.HemisphereLight(0x1a3a40, 0x000000, 0.6));
 
@@ -380,8 +374,9 @@ export function createScene(canvas, opts = {}) {
     room.visible = u < cross;
     cyber.visible = u > cross - 0.25;
     uni.uFade.value = THREE.MathUtils.smoothstep(u, cross - 0.1, cross + 0.9);
-    const density = THREE.MathUtils.lerp(0.09, 0.034, THREE.MathUtils.smoothstep(u, cross - 0.2, cross + 0.6));
+    const density = THREE.MathUtils.lerp(0.09, 0.06, THREE.MathUtils.smoothstep(u, cross - 0.2, cross + 0.6));
     scene.fog.density = density;
+    bloom.strength = THREE.MathUtils.lerp(0.7, 0.45, uni.uFade.value);
     uni.uTime.value = time; uni.uCam.value.copy(camPos);
 
     if (room.visible) {
@@ -394,13 +389,13 @@ export function createScene(canvas, opts = {}) {
 
     if (cyber.visible) {
       gates.forEach((g) => {
-        const d = Math.abs(g.position.z - camPos.z);
-        const near = THREE.MathUtils.clamp(1 - d / 14, 0, 1);
-        const pulse = 0.75 + 0.25 * Math.sin(time * 2 + g.userData.phase);
-        g.userData.ring.material.opacity = (0.35 + near * 0.65) * pulse;
-        g.userData.label.material.opacity = THREE.MathUtils.clamp((d - 1.2) / 3, 0, 1) * (0.3 + near * 0.7);
-        g.userData.veil.material.opacity = 0.015 + near * 0.03;
-        g.userData.inner.rotation.z = Math.PI / 4 + time * 0.15;
+        const ahead = camPos.z - g.position.z;           // > 0 while the gate is in front of the camera
+        const vis = ahead > 0 ? THREE.MathUtils.clamp(1 - (ahead - 3) / 9, 0, 1) : THREE.MathUtils.clamp(1 + ahead / 1.5, 0, 1);
+        g.visible = vis > 0.01;
+        const pulse = 0.85 + 0.15 * Math.sin(time * 1.5 + g.userData.phase);
+        g.userData.ring.material.opacity = vis * 0.8 * pulse;
+        g.userData.bMat.opacity = vis * 0.9;
+        g.userData.label.material.opacity = vis * THREE.MathUtils.clamp((ahead - 1.2) / 3, 0, 1);
       });
       clusters.forEach((c) => {
         c.g.rotation.y += c.spin * dt; c.g.rotation.x = Math.sin(time * 0.2) * 0.15;
@@ -413,6 +408,7 @@ export function createScene(canvas, opts = {}) {
       });
       panels.forEach((p) => { p.position.y = p.userData.y + Math.sin(time * 0.6 + p.userData.ph) * 0.08; });
       shield.rotation.y = time * 0.6;
+      core.visible = camPos.z < -56;
       coreWire.rotation.y = time * 0.1; coreWire.rotation.x = time * 0.05;
       coreIn.rotation.y = -time * 0.3; coreIn.rotation.z = time * 0.2;
       rings.forEach((r, i) => { r.rotation.x += dt * (0.1 + i * 0.05); r.rotation.y += dt * (0.07 - i * 0.03); });

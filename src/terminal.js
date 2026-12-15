@@ -142,32 +142,67 @@ export function initTerminal() {
     scroll();
   }
 
+  /* ---------- phones: fit above the on-screen keyboard, lock the page behind ---------- */
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  const vv = window.visualViewport;
+  function fit() { // the visual viewport shrinks when the iPhone/Android keyboard opens
+    if (!vv) return;
+    overlay.style.top = `${vv.offsetTop}px`;
+    overlay.style.height = `${vv.height}px`;
+    overlay.style.bottom = 'auto';
+    scroll();
+  }
+  let savedY = 0;
+  function lockPage() { // iOS Safari ignores overflow:hidden on body, so pin the body in place
+    savedY = window.scrollY;
+    const b = document.body.style;
+    b.position = 'fixed'; b.top = `-${savedY}px`; b.left = '0'; b.right = '0'; b.width = '100%';
+  }
+  function unlockPage() {
+    const b = document.body.style;
+    b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.width = '';
+    window.scrollTo(0, savedY);
+  }
+
   /* ---------- open / close ---------- */
   let greeted = false;
   function open() {
+    if (!overlay.hidden) return;
     lastFocus = document.activeElement;
     overlay.hidden = false;
     document.documentElement.classList.add('term-open');
+    lockPage();
+    if (vv) { fit(); vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
     requestAnimationFrame(() => overlay.classList.add('show'));
     if (!greeted) {
       greeted = true;
       line({ t: 'Welcome to leen@sec-ops — an interactive CV.', c: 'w' });
-      line([{ t: "Type ", c: 'm' }, { t: 'help', c: 'g' }, { t: ' to see commands, or try ', c: 'm' }, { t: 'neofetch', c: 'g' }, { t: '.', c: 'm' }]);
+      line([{ t: touch ? 'Tap a command below, or tap the prompt to type. Try ' : 'Type ', c: 'm' }, { t: touch ? 'neofetch' : 'help', c: 'g' }, { t: touch ? '.' : ' to see commands, or try ', c: 'm' }].concat(touch ? [] : [{ t: 'neofetch', c: 'g' }, { t: '.', c: 'm' }]));
       blank();
     }
-    setTimeout(() => input.focus(), 60);
+    // On phones don't pop the keyboard up straight away: it would cover the output and the command chips.
+    if (!touch) input.focus();
   }
   function close() {
+    if (overlay.hidden) return;
+    input.blur();
     overlay.classList.remove('show');
     document.documentElement.classList.remove('term-open');
-    setTimeout(() => { overlay.hidden = true; lastFocus?.focus?.(); }, 200);
+    if (vv) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); }
+    unlockPage();
+    setTimeout(() => {
+      overlay.hidden = true;
+      overlay.style.top = overlay.style.height = overlay.style.bottom = '';
+      if (!touch) lastFocus?.focus?.();
+    }, 200);
   }
 
   document.querySelectorAll('[data-open-terminal]').forEach((b) => b.addEventListener('click', open));
   overlay.querySelector('.tx-close').addEventListener('click', close);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-  overlay.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => { runCommand(b.dataset.cmd); input.focus(); }));
-  overlay.querySelector('.tx-body').addEventListener('click', (e) => { if (!e.target.closest('a,button')) input.focus(); });
+  overlay.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => { runCommand(b.dataset.cmd); if (!touch) input.focus(); }));
+  overlay.querySelector('.tx-body').addEventListener('click', (e) => { if (!e.target.closest('a,button') && !(touch && e.target.closest('.tx-out'))) input.focus(); });
+  input.addEventListener('focus', () => setTimeout(fit, 300)); // after the keyboard finishes sliding up
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { runCommand(input.value); input.value = ''; }

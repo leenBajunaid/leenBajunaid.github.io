@@ -13,6 +13,7 @@ gate per section. It is a static site and runs on GitHub Pages with no server.
 - `src/scene.js` — the 3D world (room, figure, corridor, camera path)
 - `src/textures.js` — live terminal, SOC dashboard and other drawn textures
 - `src/character.js` — the girl at the desk (hoodie, hair), sculpted with marching cubes
+- `src/terminal.js` — the interactive terminal (press ` on the site): help, whoami, projects, neofetch, sudo hire-leen…
 - `og-cover.jpg` — the link-preview image for LinkedIn, WhatsApp and others
 - `ar/index.html` — the Arabic page (right-to-left), same design and 3D scene
 - `Leen_Bajunaid_CV.pdf` — one-page CV

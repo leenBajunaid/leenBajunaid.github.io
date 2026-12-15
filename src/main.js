@@ -1,6 +1,7 @@
 // Page behaviour: boots the 3D scene, maps scroll position to the camera path,
 // drives the camera HUD, reveal/scramble effects, typed text, nav and menu.
 import { createScene, KEY_COUNT } from './scene.js';
+import { initTerminal } from './terminal.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -173,6 +174,35 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   catch { toast.textContent = b.dataset.copy; }
   toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200);
 }));
+
+/* ---------- Impact numbers: count up when they scroll into view ---------- */
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target, end = parseInt(el.dataset.count, 10);
+    countIO.unobserve(el);
+    if (reduced) { el.textContent = end; return; }
+    const t0 = performance.now(), dur = 1200;
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  });
+}, { threshold: 0.6 });
+$$('[data-count]').forEach((el) => countIO.observe(el));
+
+/* ---------- Case-study dialogs ---------- */
+$$('[data-dialog]').forEach((btn) => {
+  const dlg = document.getElementById(btn.dataset.dialog);
+  if (!dlg) return;
+  btn.addEventListener('click', () => { dlg.showModal(); root.classList.add('dialog-open'); });
+  dlg.addEventListener('close', () => root.classList.remove('dialog-open'));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll('[data-close]').forEach((c) => c.addEventListener('click', () => dlg.close()));
+});
+
+initTerminal();
 
 $('#year').textContent = new Date().getFullYear();
 boot();
